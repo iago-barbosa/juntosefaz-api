@@ -1,0 +1,17 @@
+import express from "express";
+import { pool } from "./../config/database";
+import { AppError } from "../errors/AppError";
+
+const router = express.Router();
+
+router.get("/health", async (req, res) => {
+  try {
+    await pool.query("SELECT 1");
+    res.status(200).json({ status: "ok" });
+  } catch (error) {
+    console.error("Database connection error:", error);
+    res.status(503).json({ status: "error", db: "down" });
+  }
+});
+
+export { router };
