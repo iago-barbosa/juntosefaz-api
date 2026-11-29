@@ -11,7 +11,7 @@ const envSchema = z.object({
   DB_NAME: z.string().min(1),
 
   // Stripe
-  JSF_API_URL: z.string().min(1),
+  JSF_API_URL: z.string().url(),
   JSF_API_TOKEN: z.string().min(1),
 
   // Gatway
