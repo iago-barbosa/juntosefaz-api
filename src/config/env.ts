@@ -11,11 +11,11 @@ const envSchema = z.object({
   DB_NAME: z.string().min(1),
 
   // Stripe
-  STRIPE_SECRET_KEY: z.string().min(1),
-  STRIPE_WEBHOOK_SECRET: z.string().min(1),
+  JSF_API_URL: z.string().min(1),
+  JSF_API_TOKEN: z.string().min(1),
 
   // Gatway
-  PAYMENT_GATEWAY: z.enum(["stripe", "mock"]).default("stripe"),
+  PAYMENT_GATEWAY: z.enum(["juntosefaz", "mock"]).default("juntosefaz"),
 });
 
 const result = envSchema.safeParse(process.env);
