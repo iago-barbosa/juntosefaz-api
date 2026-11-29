@@ -1,6 +1,6 @@
 import express from "express";
 import { pool } from "./../config/database";
-import { AppError } from "../errors/AppError";
+import { productsRouter } from "./productsRoutes";
 
 const router = express.Router();
 
@@ -13,5 +13,7 @@ router.get("/health", async (req, res) => {
     res.status(503).json({ status: "error", db: "down" });
   }
 });
+
+router.use("/products", productsRouter);
 
 export { router };
