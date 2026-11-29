@@ -11,3 +11,5 @@ export type Product = {
   active: boolean;
   created_at: Date;
 };
+
+export type CatalogProduct = Omit<Product, "active" | "created_at">;
