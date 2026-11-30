@@ -1,5 +1,10 @@
 import type { PoolClient } from "pg";
-import type { Order, OrderItem, OrderWithPayment } from "../types/order";
+import type {
+  Order,
+  OrderItem,
+  OrderStatus,
+  OrderWithPayment,
+} from "../types/order";
 import { pool } from "../config/database";
 
 export async function insertOrder(
@@ -62,4 +67,15 @@ export async function findOrderWithPayment(
     [orderId, userId],
   );
   return rows[0];
+}
+
+export async function updateOrderStatus(
+  client: PoolClient,
+  orderId: number,
+  status: OrderStatus,
+) {
+  await client.query(
+    "UPDATE orders SET status = $1, updated_at = now() WHERE id = $2",
+    [status, orderId],
+  );
 }
