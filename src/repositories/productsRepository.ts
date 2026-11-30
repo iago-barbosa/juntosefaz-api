@@ -17,3 +17,13 @@ export async function findById(
   );
   return rows[0];
 }
+
+export async function findActiveByIds(
+  ids: number[],
+): Promise<CatalogProduct[]> {
+  const { rows } = await pool.query<CatalogProduct>(
+    "SELECT id, name, description, price_cents, image_url, material, color FROM products WHERE id = ANY($1) AND active = true",
+    [ids],
+  );
+  return rows;
+}

@@ -34,3 +34,7 @@ INSERT INTO products (name, description, price_cents, image_url, material, color
   ('Chaveiro Personalizado',
    'Chaveiro com nome gravado em relevo. Produto descontinuado.',
    1590, 'https://placehold.co/400x400?text=Chaveiro', 'PLA', 'Vermelho', false);
+
+
+INSERT INTO users (name, email, password) VALUES
+  ('João da Silva', 'joao_dasilva@teste.com', 'teste123');
