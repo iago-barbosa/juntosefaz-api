@@ -1,6 +1,10 @@
 import { Router } from "express";
 import { fakeAuth } from "../middlewares/fakeAuth";
-import { postOrder } from "./../controller/ordersController";
+import {
+  getOrderById,
+  postOrder,
+  updateOrderStatus,
+} from "./../controller/ordersController";
 
 export const ordersRouter = Router();
 
@@ -8,3 +12,5 @@ export const ordersRouter = Router();
 ordersRouter.use(fakeAuth);
 
 ordersRouter.post("/", postOrder);
+ordersRouter.get("/:id", getOrderById);
+ordersRouter.post("/:id/simulate-payment", updateOrderStatus);
