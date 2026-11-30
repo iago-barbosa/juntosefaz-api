@@ -1,6 +1,7 @@
 import express from "express";
 import { pool } from "./../config/database";
 import { productsRouter } from "./productsRoutes";
+import { ordersRouter } from "./ordersRoutes";
 
 const router = express.Router();
 
@@ -15,5 +16,6 @@ router.get("/health", async (req, res) => {
 });
 
 router.use("/products", productsRouter);
+router.use("/orders", ordersRouter);
 
 export { router };
