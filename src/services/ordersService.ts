@@ -1,7 +1,7 @@
 import { pool } from "../config/database";
 import { AppError } from "../errors/AppError";
 import { JuntoSeFazGateway } from "../gateways/JuntoSeFazGateway";
-import { insertOrder, insertOrderItem } from "../repositories/ordersRepository";
+import * as ordersRepository from "../repositories/ordersRepository";
 import { insertPayment } from "../repositories/paymentsRepository";
 import { findActiveByIds } from "../repositories/productsRepository";
 import type { CreateOrderInput } from "../schemas/orderSchemas";
@@ -30,7 +30,7 @@ export async function createOrder(userId: number, input: CreateOrderInput) {
   let order;
   try {
     await client.query("BEGIN");
-    order = await insertOrder(
+    order = await ordersRepository.insertOrder(
       client,
       userId,
       shipping,
@@ -46,7 +46,7 @@ export async function createOrder(userId: number, input: CreateOrderInput) {
     for (const item of input.items) {
       const product = productsById.get(item.productId)!;
 
-      await insertOrderItem(
+      await ordersRepository.insertOrderItem(
         client,
         order.id,
         product.id,
@@ -85,4 +85,10 @@ export async function createOrder(userId: number, input: CreateOrderInput) {
     pixCode: charge.pixCode,
     expiresAt: pix?.pix_expires_at,
   };
+}
+
+export async function getOrderById(orderId: number, userId: number) {
+  const order = await ordersRepository.findOrderWithPayment(orderId, userId);
+  if (!order) throw new AppError("Pedido não encontrado", 404);
+  return order;
 }

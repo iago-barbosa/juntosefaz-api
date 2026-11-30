@@ -1,13 +1,23 @@
 import type { Request, Response } from "express";
 import { createOrderSchema } from "../schemas/orderSchemas";
 import { AppError } from "../errors/AppError";
-import { createOrder } from "../services/ordersService";
+import * as orderService from "../services/ordersService";
+import { idParamSchema } from "../schemas/commonSchemas";
 
 export async function postOrder(req: Request, res: Response) {
   if (!req.userId) {
     throw new AppError("Usuário não autenticado", 401);
   }
   const input = createOrderSchema.parse(req.body);
-  const newOrder = await createOrder(req.userId, input);
+  const newOrder = await orderService.createOrder(req.userId, input);
   res.status(201).json(newOrder);
+}
+
+export async function getOrderById(req: Request, res: Response) {
+  if (!req.userId) {
+    throw new AppError("Usuário não autenticado", 401);
+  }
+  const { id } = idParamSchema.parse(req.params);
+  const order = await orderService.getOrderById(id, req.userId);
+  res.json(order);
 }
