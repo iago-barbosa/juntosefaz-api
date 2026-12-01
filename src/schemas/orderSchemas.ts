@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { zipCodeSchema } from "./commonSchemas";
 
 export const orderItemSchema = z.object({
   productId: z.coerce.number().int().positive(),
@@ -14,10 +15,7 @@ export const createOrderSchema = z.object({
       return new Set(ids).size === ids.length;
     }, "Produto repetido no pedido"),
   address: z.string().trim().min(5, "Insira um endereço válido"),
-  zipCode: z
-    .string()
-    .transform((v) => v.replace(/\D/g, ""))
-    .pipe(z.string().length(8, "CEP inválido")),
+  zipCode: zipCodeSchema,
 });
 
 export type CreateOrderInput = z.infer<typeof createOrderSchema>;
