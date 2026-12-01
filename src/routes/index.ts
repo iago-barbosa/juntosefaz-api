@@ -18,6 +18,6 @@ router.get("/health", async (req, res) => {
 
 router.use("/products", productsRouter);
 router.use("/orders", ordersRouter);
-router.use("/delivery", shippingRouter);
+router.use("/shipping", shippingRouter);
 
 export { router };
