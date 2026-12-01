@@ -8,10 +8,10 @@ export function calculateShipping(
 
   if (prefix >= 1000 && prefix <= 39999) {
     // região sudeste
-    return subtotalCents > 10000 ? 0 : 1500;
+    return subtotalCents >= 10000 ? 0 : 1500;
   } else if (prefix >= 80000 && prefix <= 99999) {
     // região sul
-    return subtotalCents > 10000 ? 0 : 1500;
+    return subtotalCents >= 10000 ? 0 : 1500;
   } else if (prefix >= 40000 && prefix <= 69999) {
     // região norte e nordeste
     return 3000;
