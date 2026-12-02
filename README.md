@@ -67,6 +67,7 @@ Teste: `GET http://localhost:3003/api/health` -> `{ "status": "ok" }`
 | `JSF_API_URL`                     | URL da API do Gateway              | `https://sandbox.exemplo.com.br` |
 | `JSF_API_TOKEN`                   | Token da conta sandbox             | `exemplodetoken123`              |
 | `PAYMENT_GATEWAY`                 | Identificação do Gateway escolhido | `juntosefaz`                     |
+| `FRONT_URL`                       | URL do front liberada no CORS      | `http://localhost:3000`          |
 
 O token é obtido criando uma conta de testes no painel do gateway. **Nenhum segredo é versionado:** o `.env` está no `.gitignore` e só o `.env.example` (sem valores) vai para o repositório.
 
@@ -135,7 +136,7 @@ O token é obtido criando uma conta de testes no painel do gateway. **Nenhum seg
   - Norte e Nordeste: `R$30,00`.
   - Centro-oeste: `R$20,00`.
 - Cobrança Pix, consulta do status e simulação de pagamento
-- Validação de entrada com Zod e erros padronizados (`{ "error": "mensagem"}`)
+- Validação de entrada com Zod e erros padronizados com a mensagem específica da validação (ex.: "CEP inválido") e 400 para JSON malformado (`{ "error": "mensagem"}`)
 - Proteção contra IDOR: cada usuário só consulta os próprios pedidos (404 para pedidos de outros usuários)
 
 ### Documentação da API
@@ -161,7 +162,7 @@ O token é obtido criando uma conta de testes no painel do gateway. **Nenhum seg
 
 - Docker Compose para o banco
 - Documentação da API (tabela acima)
-- Boas práticas de segurança: segredos fora do repositório, validação de entrada, preço só do banco, IDOR
+- Boas práticas de segurança: segredos fora do repositório, validação de entrada, preço só do banco, IDOR, headers de segurança com helmet, CORS restrito à URL do front e rate limit de 100 requisições por minuto por IP.
 
 ## Utilização de inteligência artificial
 
