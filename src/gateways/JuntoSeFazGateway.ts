@@ -34,14 +34,22 @@ export class JuntoSeFazGateway implements PaymentGateway {
     path: string,
     body?: unknown,
   ): Promise<JsfChargeResponse> {
-    const res = await fetch(`${env.JSF_API_URL}${path}`, {
-      method,
-      headers: {
-        Authorization: `Bearer ${env.JSF_API_TOKEN}`,
-        "Content-Type": "application/json",
-      },
-      body: body ? JSON.stringify(body) : null,
-    });
+    let res: Response;
+    try {
+      res = await fetch(`${env.JSF_API_URL}${path}`, {
+        method,
+        headers: {
+          Authorization: `Bearer ${env.JSF_API_TOKEN}`,
+          "Content-Type": "application/json",
+        },
+        body: body ? JSON.stringify(body) : null,
+        signal: AbortSignal.timeout(10000),
+      });
+    } catch (error) {
+      console.error("Junto Se Faz error: ", error);
+
+      throw new AppError("Falha ao comunicar com o gateway de pagamento", 502);
+    }
 
     if (!res.ok) {
       console.error("Junto Se Faz error: ", res.status, await res.text());
@@ -63,9 +71,13 @@ export class JuntoSeFazGateway implements PaymentGateway {
       method: "pix",
     });
 
+    if (!data.pix_code) {
+      throw new AppError("Gateway não retornou o código Pix", 502);
+    }
+
     return {
       externalId: data.id,
-      pixCode: data.pix_code ?? "",
+      pixCode: data.pix_code,
       status: this.mapStatus(data.status),
     };
   }
