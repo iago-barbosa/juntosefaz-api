@@ -11,11 +11,11 @@ const envSchema = z.object({
   DB_NAME: z.string().min(1),
 
   // JUNTO SE FAZ
-  JSF_API_URL: z.string().url(),
+  JSF_API_URL: z.url(),
   JSF_API_TOKEN: z.string().min(1),
 
   // Gateway
-  PAYMENT_GATEWAY: z.enum(["juntosefaz", "mock"]).default("juntosefaz"),
+  PAYMENT_GATEWAY: z.enum(["juntosefaz"]).default("juntosefaz"),
 
   // Front
   FRONT_URL: z.url().default("http://localhost:3000"),
