@@ -7,7 +7,7 @@ import rateLimit from "express-rate-limit";
 import { env } from "./config/env";
 
 const app = express();
-
+app.set("trust proxy", 1);
 app.use(helmet());
 app.use(cors({ origin: env.FRONT_URL }));
 app.use(rateLimit({ windowMs: 60_000, limit: 100 }));
