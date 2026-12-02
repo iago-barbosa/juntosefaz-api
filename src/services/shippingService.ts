@@ -19,7 +19,7 @@ export function calculateShipping(
     // região norte RO e TO (exceções a regra de CEP do Brasil)
     return 3000;
   } else if (prefix >= 70000 && prefix <= 79999) {
-    // região centro-este
+    // região centro-oeste
     return 2000;
   } else {
     throw new AppError("CEP inválido", 400);
