@@ -151,7 +151,7 @@ O token é obtido criando uma conta de testes no painel do gateway. **Nenhum seg
 | POST   | `/api/orders`                           | Cria pedido + cobrança Pix     | 400, 502      |
 | GET    | `/api/orders/:id`                       | Pedido com status do pagamento | 400, 404      |
 | POST   | `/api/orders/:id/simulate-payment`      | Aprova o Pix na sandbox        | 400, 404, 502 |
-| GET    | /api/orders                             | Lista os pedidos do usuário    | —             |
+| GET    | `/api/orders `                          | Lista os pedidos do usuário    | —             |
 
 ### Decisões técnicas
 
