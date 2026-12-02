@@ -2,6 +2,7 @@ import { Router } from "express";
 import { fakeAuth } from "../middlewares/fakeAuth";
 import {
   getOrderById,
+  getOrders,
   postOrder,
   updateOrderStatus,
 } from "./../controller/ordersController";
@@ -14,3 +15,4 @@ ordersRouter.use(fakeAuth);
 ordersRouter.post("/", postOrder);
 ordersRouter.get("/:id", getOrderById);
 ordersRouter.post("/:id/simulate-payment", updateOrderStatus);
+ordersRouter.get("/", getOrders);
