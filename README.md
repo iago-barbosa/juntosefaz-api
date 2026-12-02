@@ -3,7 +3,9 @@
 API da loja de produtos impressos em 3D, com pagamento via Pix pelo gateway Junto Se Faz.
 
 > Front-end: [hatake-prints-web](https://github.com/iago-barbosa/juntosefaz-web)
-> Deploy: Ainda não realizado
+> Deploy: [juntosefaz-web.vercel.app](https://juntosefaz-web.vercel.app) (front) · [juntosefaz-api.onrender.com/api/health](https://juntosefaz-api.onrender.com/api/health) (API)
+>
+> A API está no plano gratuito do Render: depois de um tempo sem uso, a primeira requisição pode levar até 1 minuto.
 
 ---
 
@@ -166,6 +168,7 @@ O token é obtido criando uma conta de testes no painel do gateway. **Nenhum seg
 - Documentação da API (tabela acima)
 - Boas práticas de segurança: segredos fora do repositório, validação de entrada, preço só do banco, IDOR, headers de segurança com helmet, CORS restrito à URL do front e rate limit de 100 requisições por minuto por IP.
 - Histórico de transações (página Meus pedidos)
+- Deploy: front na Vercel, API e banco PostgreSQL no Render
 
 ## Melhorias futuras
 
@@ -176,7 +179,6 @@ Itens que ficaram de fora por causa do prazo, priorizando um fluxo completo e te
 - **Status do Pix vencido no banco:** hoje o front identifica o Pix vencido pela data; o ideal é o back também marcar o pagamento como `expired`.
 - **Webhook:** quando o gateway oferecer, confirmar o pagamento por webhook em vez da simulação, validando a assinatura e evitando processar o mesmo evento duas vezes.
 - **Testes automatizados:** testes de integração das rotas (Vitest + Supertest) e testes unitários do cálculo de frete.
-- **Deploy:** API e banco em um serviço como Render/Railway e o front na Vercel.
 
 ## Utilização de inteligência artificial
 
@@ -209,6 +211,7 @@ Usei IA durante todo o desenvolvimento, mas com uma regra definida por mim desde
 - Seção "Explicação da integração com o gateway": escrevi a primeira versão dos itens 1 (Arquitetura) e 2 (Comunicação com a API). A IA reescreveu esses dois itens a partir do meu texto e redigiu os itens 3 a 5 e as Limitações com base no meu código. Revisei tudo e removi um diagrama que não sei desenvolver.
 - Este texto da seção de IA, montado a partir do registro que fui fazendo durante o projeto.
 - Setup inicial do back-end: sugestões de código do GitHub Copilot no editor, revisadas por mim (primeiro dia).
+- `README.md` do repositório web, gerado parcialmente pela IA a partir das informações do projeto e revisado por mim.
 
 **Escrito por mim com base em material de estudo da IA:**
 
