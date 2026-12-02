@@ -79,3 +79,32 @@ export async function updateOrderStatus(
     [status, orderId],
   );
 }
+
+export async function findOrdersByUserId(
+  userId: number,
+): Promise<OrderWithPayment[]> {
+  const { rows } = await pool.query<OrderWithPayment>(
+    `SELECT
+      o.id,
+      o.status AS order_status,
+      o.total_cents - o.shipping_cents AS subtotal_cents,
+      o.shipping_cents,
+      o.total_cents,
+      o.created_at,
+      p.status AS payment_status,
+      p.pix_copy_paste,
+      p.pix_expires_at
+    FROM orders o
+    LEFT JOIN LATERAL (
+      SELECT status, pix_copy_paste, pix_expires_at
+      FROM payments
+      WHERE payments.order_id = o.id
+      ORDER BY created_at DESC
+      LIMIT 1
+    ) p ON true
+    WHERE o.user_id = $1
+    ORDER BY o.created_at DESC`,
+    [userId],
+  );
+  return rows;
+}

@@ -31,3 +31,11 @@ export async function updateOrderStatus(req: Request, res: Response) {
   const order = await paymentService.simulateOrderPayment(id, req.userId);
   res.json(order);
 }
+
+export async function getOrders(req: Request, res: Response) {
+  if (!req.userId) {
+    throw new AppError("Usuário não autenticado", 401);
+  }
+  const orders = await orderService.getOrders(req.userId);
+  res.json(orders);
+}

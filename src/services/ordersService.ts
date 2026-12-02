@@ -92,3 +92,8 @@ export async function getOrderById(orderId: number, userId: number) {
   if (!order) throw new AppError("Pedido não encontrado", 404);
   return order;
 }
+
+export async function getOrders(userId: number) {
+  const orders = await ordersRepository.findOrdersByUserId(userId);
+  return orders;
+}
