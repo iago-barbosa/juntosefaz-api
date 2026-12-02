@@ -138,6 +138,7 @@ O token é obtido criando uma conta de testes no painel do gateway. **Nenhum seg
 - Cobrança Pix, consulta do status e simulação de pagamento
 - Validação de entrada com Zod e erros padronizados com a mensagem específica da validação (ex.: "CEP inválido") e 400 para JSON malformado (`{ "error": "mensagem"}`)
 - Proteção contra IDOR: cada usuário só consulta os próprios pedidos (404 para pedidos de outros usuários)
+- Histórico de pedidos do usuário, com o status de cada pagamento
 
 ### Documentação da API
 
@@ -150,6 +151,7 @@ O token é obtido criando uma conta de testes no painel do gateway. **Nenhum seg
 | POST   | `/api/orders`                           | Cria pedido + cobrança Pix     | 400, 502      |
 | GET    | `/api/orders/:id`                       | Pedido com status do pagamento | 400, 404      |
 | POST   | `/api/orders/:id/simulate-payment`      | Aprova o Pix na sandbox        | 400, 404, 502 |
+| GET    | /api/orders                             | Lista os pedidos do usuário    | —             |
 
 ### Decisões técnicas
 
@@ -163,6 +165,18 @@ O token é obtido criando uma conta de testes no painel do gateway. **Nenhum seg
 - Docker Compose para o banco
 - Documentação da API (tabela acima)
 - Boas práticas de segurança: segredos fora do repositório, validação de entrada, preço só do banco, IDOR, headers de segurança com helmet, CORS restrito à URL do front e rate limit de 100 requisições por minuto por IP.
+- Histórico de transações (página Meus pedidos)
+
+## Melhorias futuras
+
+Itens que ficaram de fora por causa do prazo, priorizando um fluxo completo e testado:
+
+- **Login de verdade:** cadastro e login com senha em hash (`bcrypt`) e token JWT, substituindo o `fakeAuth`. A tabela `users` já existe e os pedidos já são filtrados por `user_id`, então a mudança fica concentrada em um middleware de autenticação e nas telas de login/cadastro.
+- **Gerar novo Pix:** rota `POST /api/orders/:id/payments` para criar uma nova cobrança quando o Pix vencer ou falhar, com um botão na página do pedido. O banco já suporta várias tentativas por pedido (1 pedido : N pagamentos).
+- **Status do Pix vencido no banco:** hoje o front identifica o Pix vencido pela data; o ideal é o back também marcar o pagamento como `expired`.
+- **Webhook:** quando o gateway oferecer, confirmar o pagamento por webhook em vez da simulação, validando a assinatura e evitando processar o mesmo evento duas vezes.
+- **Testes automatizados:** testes de integração das rotas (Vitest + Supertest) e testes unitários do cálculo de frete.
+- **Deploy:** API e banco em um serviço como Render/Railway e o front na Vercel.
 
 ## Utilização de inteligência artificial
 
